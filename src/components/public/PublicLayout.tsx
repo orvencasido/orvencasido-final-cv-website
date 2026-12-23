@@ -7,7 +7,7 @@ import { FloatingPhonePlayer } from './FloatingPhonePlayer';
 
 export const PublicLayout: React.FC = () => {
   return (
-    <div className="min-h-screen bg-beige-100 text-matcha-900 flex flex-col font-sans transition-colors duration-200 overflow-x-hidden">
+    <div className="min-h-screen bg-beige-100 text-matcha-900 flex flex-col font-sans transition-colors duration-200 overflow-x-clip">
       <TopProgressBar />
       <PublicNavbar />
       <main className="flex-1 w-full overflow-x-hidden">
