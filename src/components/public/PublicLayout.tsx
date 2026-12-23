@@ -12,9 +12,10 @@ export const PublicLayout: React.FC = () => {
       <TopProgressBar />
       <ChristmasBanner />
       <PublicNavbar />
-      <main className="flex-1 w-full overflow-x-hidden">
+      <main className="holiday-main relative flex-1 w-full overflow-x-hidden">
         <Outlet />
       </main>
+      <div className="holiday-village" aria-hidden="true" />
       <PublicFooter />
       <FloatingPhonePlayer />
     </div>

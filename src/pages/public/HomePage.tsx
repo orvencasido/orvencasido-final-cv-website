@@ -201,7 +201,7 @@ export const HomePage: React.FC = () => {
 
       {/* 3. Featured Projects & CTA Section (White Pastel Background) */}
       {((showFeaturedProjects && featuredProjects.length > 0) || showContactCta) && (
-        <section className="w-full bg-white border-y border-beige-200/80 py-12 sm:py-16 md:py-24">
+        <section className="home-projects w-full bg-white border-y last:border-b-0 border-beige-200/80 py-12 sm:py-16 md:py-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 space-y-10 sm:space-y-12">
             {showFeaturedProjects && featuredProjects.length > 0 && (
               <>
