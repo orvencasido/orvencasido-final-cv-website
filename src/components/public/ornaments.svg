@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="144" viewBox="0 0 108 144">
+  <defs>
+    <radialGradient id="berry" cx=".32" cy=".24" r=".8">
+      <stop stop-color="#ee7260"/><stop offset="1" stop-color="#951e34"/>
+    </radialGradient>
+    <g id="cap" fill="#be913e">
+      <circle cy="-8" r="4" fill="none" stroke="#be913e" stroke-width="2"/>
+      <rect x="-7" y="-7" width="14" height="8" rx="2"/>
+    </g>
+  </defs>
+  <path d="M30 0v72M79 0v43" stroke="#b48737" stroke-width="1.6"/>
+  <use href="#cap" x="30" y="83"/>
+  <circle cx="30" cy="107" r="25" fill="url(#berry)"/>
+  <path d="M6 101l8 6 8-6 8 6 8-6 8 6 8-6M7 114h46" stroke="#ffe5a4" stroke-width="3" fill="none"/>
+  <use href="#cap" x="79" y="54"/>
+  <circle cx="79" cy="71" r="18" fill="#32644c"/>
+  <path d="M79 58q-16 13 0 26 16-13 0-26M79 58v26" stroke="#efcf82" stroke-width="2" fill="none"/>
+  <path fill="#d4a13e" d="M58 42l2 7 6 2-6 2-2 7-2-7-6-2 6-2zm20 59 3 9 8 3-8 3-3 9-3-9-8-3 8-3z"/>
+</svg>

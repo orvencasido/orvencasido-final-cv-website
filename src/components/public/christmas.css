@@ -1,0 +1,157 @@
+﻿.christmas-banner {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  background-color: var(--color-matcha-700);
+  background-image: radial-gradient(circle at 12px 8px, #ffda9170 1px, transparent 1.5px),
+    radial-gradient(circle at 65px 42px, #ffda9170 1px, transparent 1.5px);
+  background-size: 117px 52px;
+  color: #fff8e7;
+  box-shadow: inset 0 -2px #dfb86c;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.christmas-message {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.christmas-track {
+  display: flex;
+  width: max-content;
+  animation: christmas-scroll 11s linear infinite;
+}
+
+.christmas-track span {
+  width: 520px;
+  white-space: nowrap;
+}
+
+.santa-wave {
+  transform-origin: 65px 39px;
+  animation: santa-wave 3s ease-in-out infinite;
+}
+
+.santa-parcel {
+  animation: parcel-hop 3s ease-in-out infinite;
+}
+
+@keyframes santa-wave {
+  0%, 40%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(-17deg); }
+  20% { transform: rotate(12deg); }
+}
+
+@keyframes parcel-hop {
+  0%, 55%, 75%, 100% { transform: translateY(0); }
+  65% { transform: translateY(-4px); }
+}
+
+@keyframes christmas-scroll {
+  to { transform: translateX(-520px); }
+}
+
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.christmas-snow span {
+  position: absolute;
+  top: -12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffffde;
+  box-shadow: 0 1px 3px #285d7040;
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  from { transform: translateX(-12px); }
+  50% { transform: translate(12px, 50vh); }
+  to { transform: translate(-12px, calc(100vh + 24px)); }
+}
+
+@media (max-width: 767px) {
+  .christmas-snow span:nth-child(n+11) { display: none; }
+}
+
+.christmas-banner[data-paused="true"] :is(.christmas-track, .santa-wave, .santa-parcel, .christmas-snow span) {
+  animation-play-state: paused;
+}
+
+.christmas-banner[data-still="true"] > div { display: none; }
+
+.christmas-banner[data-still="true"] .christmas-message {
+  position: static;
+  clip-path: none;
+  margin: auto;
+  padding: 6px;
+  text-align: center;
+  font-size: clamp(14px, 4vw, 18px);
+}
+
+@media print {
+  .christmas-banner > div, .christmas-banner button { display: none; }
+  .christmas-message { position: static; clip-path: none; margin: auto; }
+}
+
+.holiday-main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  z-index: 1;
+  pointer-events: none;
+  background: url("./lights.svg") repeat-x center top;
+}
+
+.holiday-village {
+  height: 80px;
+  background: url("./village.svg") repeat-x center bottom;
+}
+
+/* Continue the white section behind the trees when there are no featured posts. */
+.holiday-main:has(.home-projects:last-child) + .holiday-village {
+  background-color: white;
+}
+
+.christmas-hero {
+  position: relative;
+  background-image: radial-gradient(ellipse at 85% 0%, #dfb86c33, transparent 60%);
+}
+
+.christmas-hero::before,
+.christmas-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: min(15vw, 108px);
+  aspect-ratio: 3 / 4;
+  pointer-events: none;
+  background: url("./ornaments.svg") no-repeat center / contain;
+}
+
+.christmas-hero::before { left: 1%; }
+.christmas-hero::after { right: 1%; transform: scaleX(-1); }
+
+/* Keep the ornaments outside the two-column hero's text and portrait. */
+@media (min-width: 1024px) and (max-width: 1360px), (max-width: 359px) {
+  .christmas-hero::before, .christmas-hero::after { display: none; }
+}
+
+@media (max-width: 640px) {
+  .holiday-main::before { background-size: 192px auto; }
+  .holiday-village { height: 60px; background-size: auto 60px; }
+}
+
+.christmas-portrait {
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #fff9e9, 0 0 0 7px #bc9146, 0 0 0 12px #18583f;
+}
