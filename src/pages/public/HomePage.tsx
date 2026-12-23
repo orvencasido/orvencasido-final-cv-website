@@ -100,7 +100,7 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 1. Hero Section (Warm Beige Base) */}
-      <section className="w-full bg-beige-100 pt-10 sm:pt-16 md:pt-24 pb-10 sm:pb-12 md:pb-16">
+      <section className="christmas-hero w-full bg-beige-100 pt-10 sm:pt-16 md:pt-24 pb-10 sm:pb-12 md:pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 flex flex-col-reverse lg:flex-row items-center justify-between gap-10 sm:gap-12 lg:gap-16">
           {/* Left Column */}
           <div className="flex-1 space-y-6 sm:space-y-8 w-full text-center lg:text-left">
@@ -161,7 +161,19 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Right Column: Avatar */}
-          <div className="shrink-0 flex items-center justify-center">
+          <div className="christmas-portrait relative shrink-0 flex items-center justify-center">
+            <svg aria-hidden="true" viewBox="0 0 120 90" className="absolute z-10 right-0 top-0 w-[34%] pointer-events-none drop-shadow-md">
+              <path fill="#18583f" d="M61 54Q36 58 28 44Q17 45 3 25Q23 29 31 17Q40 30 51 25Q50 40 61 54"/>
+              <path fill="#327557" d="M60 55Q63 37 55 30Q71 27 72 5Q85 23 98 19Q91 33 102 40Q82 39 60 55"/>
+              <path fill="#12452f" d="M60 55Q83 42 94 53Q102 51 118 60Q102 65 101 77Q87 70 79 83Q76 65 60 55"/>
+              <path stroke="#edcf83" fill="none" strokeWidth="2" d="M21 32L60 55L78 23M60 55L99 62"/>
+              <g fill="#be253e" stroke="#8f1730" strokeWidth="2">
+                <circle cx="51" cy="54" r="10"/>
+                <circle cx="69" cy="49" r="10"/>
+                <circle cx="65" cy="66" r="10"/>
+              </g>
+              <path stroke="#ffbab0" strokeWidth="4" strokeLinecap="round" d="M48 50h1M66 45h1M62 62h1"/>
+            </svg>
             <div className="relative w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[360px] lg:h-[360px] rounded-full overflow-hidden flex items-center justify-center shadow-xl">
               {profile.profile_image_url ? (
                 <img
